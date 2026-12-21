@@ -5,5 +5,6 @@ $bibtex         = 'pbibtex -kanji=utf8 %B';
 $biber          = 'biber %O --bblencoding=utf8 -u -U --output_safechars %B';
 $makeindex      = 'mendex %O -o %D %S';
 $pdf_mode       = 3;
+$clean_ext      = 'dvi synctex.gz';
 $pdf_previewer = "flatpak run org.kde.okular %S";
 $pdf_update_command = 'okular';

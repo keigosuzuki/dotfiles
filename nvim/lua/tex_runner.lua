@@ -23,10 +23,11 @@ function M.compile()
 
   vim.cmd('write')
 
-  local filename = vim.fn.expand('%')
+  local filedir = vim.fn.expand('%:p:h')
+  local filename = vim.fn.shellescape(vim.fn.expand('%:t'))
   local cmd_str = string.format("latexmk -pv -interaction=nonstopmode %s && latexmk -c %s", filename, filename)
 
-  vim.system({'sh', '-c', cmd_str}, { text = true }, function(out)
+  vim.system({'sh', '-c', cmd_str}, { cwd = filedir, text = true }, function(out)
     vim.schedule(function()
       M.is_compiling = false
 
