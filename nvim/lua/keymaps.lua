@@ -15,3 +15,11 @@ vim.keymap.set('n', '<Leader>r', function()
     vim.notify("No compiler for " .. filetype, vim.log.levels.WARN)
   end
 end, { silent = true})
+
+vim.keymap.set('n', '<Leader>p', function()
+  if vim.bo.filetype == 'markdown' then
+    require('md_runner').preview()
+  else
+    vim.notify("No previewer for " .. vim.bo.filetype, vim.log.levels.WARN)
+  end
+end, { silent = true })
